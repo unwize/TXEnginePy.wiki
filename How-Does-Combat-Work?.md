@@ -88,3 +88,31 @@ Combat Effects can only be applied to a Combat Entity in two ways:
 When a Combat Effect is *applied*, it is stored inside the Combat Entity's data. That entity is then-on known as that Combat Effect's owner. During Combat Entity's turn, all Combat Effects that it owns are executed when the appropriate Turn Phase is reached. After a Combat Effect is triggered, it is checked to see if it has triggered its maximum number of times. If said Combat Effect has reached its maximum number of triggers, it is removed from its owner.
 
 Note that an Ability *only* applies its Combat Effects to the target(s) of the ability. An Ability cannot apply its Combat Effects to its caster and some other specific target. For example, any Ability that has a target mode of "single hostile" will only ever apply Combat Effects to the hostile entity it targets, never to its caster.
+
+
+## Post-Combat
+
+After combat ends, there are several optional triggers including XP dispersment and item drops (known as loot).
+
+### Loot
+
+Loot is governed by the [`LootableMixin` class](https://github.com/SlappedWithSilence/TXEnginePy/blob/master/src/game/systems/item/loot.py) and is generated in a two-step process.
+
+1. How Many `Item`s are Dropped?
+
+    The number of items dropped is determined by the `drop_table`. The `drop_table` is essentially a list of `1000` `int`s, where a random int is selected from it to determine how many items are dropped. As the game designer, you need to designate the probability that a specific number of items will drop. For example:
+
+    * `0 : 0.5` (`500` instances of `0` in the list)
+    * `1 : 0.25` (`250` instances of `1` in the list)
+    * `2 : 0.2` (`200` instances of `2` in the list)
+    * `3 : 0.05` (`50` instances of `3` in the list)
+
+    _Note that the sun of the probabilities is exactly `1.0`. This is a **requirement** for the loot system to function properly._
+
+    At this point, a random number between `0` and `999` is generated. This value is indexed against the list of `int`s that form the `drop_table` and the resulting number is how many `Item`s are dropped.
+
+2. Which `Item`s are Dropped?
+
+    This phase functions much the same as the previous, though instead of having a list of quantities we have a list of item IDs.
+    
+    For each of the `n` `Item`s dropped, select a random number from the `loot_table` list. The `int` selected represents the ID of the `Item` that should be looted.
