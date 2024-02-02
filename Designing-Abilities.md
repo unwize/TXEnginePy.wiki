@@ -1,0 +1,13 @@
+# What are Abilities?
+
+To but it shortly, Abilities are "moves" that CombatEntities can use during combat. An Ability deals 0 or more damage, consumes an arbitrary number of Resources, and applies an arbitrary number of CombatEffects to its target.
+
+## Formatting for `on_use`
+
+Like some other JSON strings, Abilities offer some special formatting cues for `on_use`. A "static" `on_use` value might look like:
+
+`on_use: "A move was used"`
+
+You can insert a `{wielder}` shortcut and TXEngine will automatically replace that with the name of whatever CombatEntity used the Ability!
+
+`on_use: "{wielder} used an Ability!"`
