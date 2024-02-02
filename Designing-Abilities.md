@@ -14,8 +14,10 @@ You can insert a `{wielder}` shortcut and TXEngine will automatically replace th
 
 ## Formatting for CombatEffects
 
-CombatEffects print a statement when they trigger. You can reference the name of the CombatEffect's owner in its `trigger_message` with the shortcut `{owner}`.
+CombatEffects print a statement when they trigger. You can reference the name of the CombatEffect's target in its `trigger_message` with the shortcut `{target}`.
 
 For example:
 
-`trigger_message: "{owner} restored stamina."`
+`trigger_message: "{target} restored stamina."`
+
+`trigger_message: "{target} was burned and lost health!"`
