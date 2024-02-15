@@ -19,7 +19,15 @@ Requirements are a universal mechanism in TXEnginePY that allows you to control 
 
 
 ## What Requirements are Available?
+- ResourceRequirement
+- ItemRequirement
+- SkillRequirement
+- FlagRequirement
+- FactionRequirement
+- CurrencyRequirement
 
+## Requirements are Universal
+Remember, a Requirement written for an Ability can be directly copied and pasted into a Room Action, or vice-versa! Requirements are simply a description of a certain condition that must be met, so feel free to re-use them as much as possible!
 
 
 ## Examples
