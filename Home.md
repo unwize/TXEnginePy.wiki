@@ -8,6 +8,7 @@ At present, this wiki serves as a repository of my design impulses. These may ap
 _For those who wish to use TXEnginePY to make games:_
 
 - [Designing Abilities](https://github.com/SlappedWithSilence/TXEnginePy/wiki/Designing-Abilities)
+- [Creating Requirements](https://github.com/SlappedWithSilence/TXEnginePy/wiki/Creating-Requirements)
 - [How Does Combat Work?](https://github.com/SlappedWithSilence/TXEnginePy/wiki/How-Does-Combat-Work%3F)
 
 ## Developer Docs 
