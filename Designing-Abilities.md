@@ -2,6 +2,23 @@
 
 To but it shortly, Abilities are "moves" that CombatEntities can use during combat. An Ability deals 0 or more damage, consumes an arbitrary number of Resources, and applies an arbitrary number of CombatEffects to its target.
 
+## Required JSON Fields:
+
+|Field Name | Field Type | Description | Value Restrictions |
+|-----------|------------|-------------|--------------------|
+|name|str|The name of the `Ability`. This is the lookup ID for the Ability|No two Abilities may share a name|
+|description|str| A flavorful description of what the `Ability` does|None|
+|on_use|str|A message that is printed during combat when the `Ability` is used|None|
+|target_mode|str|The desired targeting mode for the `Ability`|See here for more on `TargetMode`|
+|damage|int|How much the `Ability` should decrement the primary resource of the target(s)|Must be >=0|
+
+## Optional JSON Fields:
+|Field Name | Field Type | Description | Value Restrictions |
+|-----------|------------|-------------|--------------------|
+|effects|dict|A JSON object mapping lists of `CombatEffect`s to a `CombatPhase`|See here for structure info|
+|requirements|list|A list of `Requirement`s. Each `Requirement` must be met for the `Ability` to be used|See here for more on `Requirement`s|
+|costs|dict|A JSON object mapping `Resource` names to costs|Each cost may be a `float `or an `int`. For more on `Ability `costs, see here|
+
 ## Formatting for Abilities
 
 Like some other JSON strings, Abilities offer some special formatting cues for `on_use`. A "static" `on_use` value might look like:
