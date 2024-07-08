@@ -79,6 +79,24 @@ Note that no Combat Effects, even if assigned, will trigger during the Action ph
 After making a choice as to what to do during the Action phase, the choice is then immediately executed. Any Ability selected is performed, and any Item selected is used.
 
 
+### Dealing Ability Damage
+
+TXEngine's combat math is fairly straight-forward. When used, an Ability's `damage` values is used as our base damage value. Then, for each target we calculate total armor and total resistance to that Ability.
+
+    FINAL_DAMAGE = (DAMAGE - TOTAL_ARMOR) * (TOTAL_RESISTANCE)
+
+    TOTAL_ARMOR: The sum total of the damage resistance values of all `Equipment`
+
+    TOTAL_RESISTANCE: The rolling sum of all tag resistance values on all `Equipment`.
+         To calculate the rolling sum, obtain all resistance values and sort them in descending order.
+         SUM = RESISTANCES[0]
+         FOR EACH RESISTANCE IN RESISTANCES FROM 1 TO END:
+           SUM = SUM * (1 + RESISTANCE)
+
+So for an Entity that has a valid tag resistance of `[0.50, 0.20, 0.10]` the Total Resistance value is `50 + 10 + 6 = 66`.
+         
+
+
 ### Assigning and Triggering Combat Effects
 
 Combat Effects can only be applied to a Combat Entity in two ways:
