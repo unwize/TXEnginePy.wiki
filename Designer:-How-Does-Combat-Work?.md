@@ -107,11 +107,11 @@ Loot is governed by the [`LootableMixin` class](https://github.com/SlappedWithSi
     * `2 : 0.2` (`200` instances of `2` in the list)
     * `3 : 0.05` (`50` instances of `3` in the list)
 
-    _Note that the sun of the probabilities is exactly `1.0`. This is a **requirement** for the loot system to function properly._
 
     At this point, a random number between `0` and `999` is generated. This value is indexed against the list of `int`s that form the `drop_table` and the resulting number is how many `Item`s are dropped.
 
-_Note: The resolution of the loot table is limited to 1/1000, so the smallest probability allowed is 0.001_.
+    _Note: The resolution of the loot table is limited to 1/1000, so the smallest probability allowed is 0.001_.
+    _Note: The sum of the probabilities is exactly `1.0`. This is a **requirement** for the loot system to function properly._
 
 2. Which `Item`s are Dropped?
 
