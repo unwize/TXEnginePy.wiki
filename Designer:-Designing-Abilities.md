@@ -18,6 +18,7 @@ To but it shortly, Abilities are "moves" that CombatEntities can use during comb
 |effects|dict|A JSON object mapping lists of `CombatEffect`s to a `CombatPhase`|See here for structure info|
 |requirements|list|A list of `Requirement`s. Each `Requirement` must be met for the `Ability` to be used|See here for more on `Requirement`s|
 |costs|dict|A JSON object mapping `Resource` names to costs|Each cost may be a `float `or an `int`. For more on `Ability `costs, see here|
+|tags|list|A set of arbitrary tags used to determine the "type" of the Ability.|Any `str` is valid|
 
 ## Formatting for Abilities
 
